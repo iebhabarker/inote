@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF0B2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="iNOTE">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>iNOTE</title>
+  <link rel="icon" type="image/png" href="inote.png?v=2">
+  <script>
+    // Terapkan tema sebelum halaman tampil agar tidak berkedip
+    try {
+      var d = JSON.parse(localStorage.getItem('catatan.notion.v1') || '{}');
+      var t = d.theme || 'system';
+      if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body spellcheck="false">
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sb-top">
+        <button id="workspaceBtn" class="sb-workspace" title="Pengaturan ruang kerja">
+          <img class="ws-logo" src="inote.png?v=2" alt="iNOTE">
+          <span class="ws-text">
+            <span class="ws-brand">iNOTE</span>
+            <span class="ws-name">Ruang Kerja</span>
+          </span>
+          <span class="ws-chev"></span>
+        </button>
+        <button id="collapseBtn" class="icon-btn" title="Tutup sidebar (Ctrl+\)"></button>
+      </div>
+      <div class="sb-actions">
+        <div class="sb-item" id="searchBtn"></div>
+        <div class="sb-item" id="themeBtn"></div>
+        <div class="sb-item" id="newPageBtn"></div>
+      </div>
+      <div class="sb-scroll">
+        <div class="sb-section" id="favSection" hidden>
+          <div class="sb-section-title"><span>Favorit</span></div>
+          <div id="favList"></div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section-title"><span>Pribadi</span><button class="icon-btn sm" id="addRootBtn" title="Tambah halaman"></button></div>
+          <div id="tree"></div>
+          <div class="sb-item sb-add" id="addPageBottom"></div>
+        </div>
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-item" id="syncBtn"></div>
+        <div class="sb-item" id="templatesBtn"></div>
+        <div class="sb-item" id="trashBtn"></div>
+        <div class="sb-credit" id="sbCredit">iNOTE · Created by <b>Ibad.Surachman</b></div>
+      </div>
+      <div id="sbResizer" title="Seret untuk mengubah lebar"></div>
+    </aside>
+    <div id="sbBackdrop"></div>
+
+    <main id="main">
+      <header id="topbar">
+        <button id="openSidebarBtn" class="icon-btn" title="Buka sidebar (Ctrl+\)"></button>
+        <nav id="breadcrumbs"></nav>
+        <div class="tb-right">
+          <button id="lockChip" class="chip" hidden title="Klik agar bisa diedit lagi"></button>
+          <button id="pwChip" class="chip" hidden title="Kunci halaman ini sekarang"></button>
+          <span id="editedLabel"></span>
+          <button id="favBtn" class="icon-btn" title="Tambahkan ke Favorit"></button>
+          <button id="pageMenuBtn" class="icon-btn" title="Gaya, ekspor, dan lainnya"></button>
+        </div>
+      </header>
+      <div id="scroller">
+        <div id="page" class="page"></div>
+      </div>
+    </main>
+  </div>
+  <div id="toasts"></div>
+  <script src="app.js"></script>
+  <script>
+    // Mode offline & "Add to Home Screen" (hanya di situs https, misalnya versi iPhone)
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  </script>
+</body>
+</html>
